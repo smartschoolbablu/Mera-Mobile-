@@ -25,21 +25,24 @@ jobs:
         with:
           gradle-version: '8.6'
 
+      - name: Unzip project
+        run: unzip -q MeraMobileKahanHai.zip
+
       - name: Download Vosk offline speech model
         run: |
-          mkdir -p app/src/main/assets/model-small-ur
+          mkdir -p MeraMobileKahanHai/app/src/main/assets/model-small-ur
           curl -L -o model.zip https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip
-          unzip -q model.zip -d app/src/main/assets/
+          unzip -q model.zip -d MeraMobileKahanHai/app/src/main/assets/
           rm model.zip
-          # The zip extracts to a folder named vosk-model-small-hi-0.22; rename it to match the app's expected name
-          rm -rf app/src/main/assets/model-small-ur
-          mv app/src/main/assets/vosk-model-small-hi-0.22 app/src/main/assets/model-small-ur
+          rm -rf MeraMobileKahanHai/app/src/main/assets/model-small-ur
+          mv MeraMobileKahanHai/app/src/main/assets/vosk-model-small-hi-0.22 MeraMobileKahanHai/app/src/main/assets/model-small-ur
 
       - name: Build debug APK
+        working-directory: MeraMobileKahanHai
         run: gradle assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: mera-mobile-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: MeraMobileKahanHai/app/build/outputs/apk/debug/app-debug.apk
