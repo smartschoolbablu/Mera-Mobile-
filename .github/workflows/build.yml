@@ -55,6 +55,8 @@ jobs:
         working-directory: MeraMobileKahanHai
         run: |
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+          echo "android.useAndroidX=true" >> gradle.properties
+          echo "android.nonTransitiveRClass=true" >> gradle.properties
           gradle assembleDebug --no-daemon
 
       - name: Upload APK
