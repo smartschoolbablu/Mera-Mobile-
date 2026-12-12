@@ -17,6 +17,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.6'
+
       - name: Set up Android SDK manually
         run: |
           mkdir -p $HOME/android-sdk/cmdline-tools
@@ -50,7 +55,6 @@ jobs:
         working-directory: MeraMobileKahanHai
         run: |
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
-          chmod +x gradlew 2>/dev/null || true
           gradle assembleDebug --no-daemon
 
       - name: Upload APK
